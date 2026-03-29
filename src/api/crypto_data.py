@@ -9,6 +9,10 @@ class CryptoData:
         self.low = None
         self.volume = None
         self.symbol = None
+        self.close = None
+        self.timestamp = None
+        self.trade_count = None
+        self.vwap = None
 
         self.extract_attributes(**kwargs)
 
@@ -21,6 +25,10 @@ class CryptoData:
         self.low = data.get("low")
         self.volume = data.get("volume")
         self.symbol = data.get("symbol")
+        self.timestamp = data.get("timestamp")
+        self.trade_count = data.get("trade_count")
+        self.vwap = data.get("vwap")
+        self.close = data.get("close")
 
 
     def check_if_data_fits_strategy(self):
