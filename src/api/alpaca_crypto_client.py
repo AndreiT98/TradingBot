@@ -3,6 +3,8 @@ from alpaca.data.historical import CryptoHistoricalDataClient
 from alpaca.data.timeframe import TimeFrame
 import datetime
 
+from src.Strategies.strategies_implementation import EmaRsiCross
+from src.api.alpaca_trading_client import AlpacaTradingClient
 from src.api.crypto_data import CryptoData
 
 
@@ -11,7 +13,7 @@ class AlpacaCryptoClient:
     def __init__(self):
         self.client = CryptoHistoricalDataClient()
 
-    def get_crypto_bars(self, symbol: str, start_date: datetime, end_date: datetime, timeframe: TimeFrame = TimeFrame.Hour):
+    def get_crypto_bars(self, symbol: str, start_date: datetime, end_date: datetime, timeframe: TimeFrame):
         params = CryptoBarsRequest(
                         symbol_or_symbols=symbol,
                         timeframe=timeframe,
@@ -21,16 +23,14 @@ class AlpacaCryptoClient:
         try:
             response = self.client.get_crypto_bars(params)
             print("succesfully retrieved Crypto data!")
-            bars = response.df.reset_index().to_dict(orient="records")
-            bars_list = [CryptoData(**bar) for bar in bars]
-            return bars_list
+            dataframe = response.df.reset_index()
+            return dataframe
+
+            # some old logic.. not sure right now if i need it anymore or not
+            # bars = response.df.reset_index().to_dict(orient="records")
+            # bars_list = [CryptoData(**bar) for bar in bars]
+            # return bars_list
         except Exception as e:
             print(e)
 
     # not sure if we need more methods/api endpoints?? gotta discuss with colleagues
-
-if __name__ == "__main__":
-    client = AlpacaCryptoClient()
-    end_date = datetime.datetime.today()
-    start_date = end_date - datetime.timedelta(days=7)
-    bars_list = client.get_crypto_bars("BTC/USD", start_date, end_date)

@@ -1,7 +1,15 @@
-class BaseStrategy():
-    def prepare_dataframe(self):
-        """indikatoren, spalten, etc.."""
-        raise NotImplementedError()
+from abc import abstractmethod, ABC
+import pandas as pd
 
-    def calculate_signals(self):
-        raise NotImplementedError()
+class BaseStrategy(ABC):
+    def __init__(self, name):
+        self.name = name
+
+    @abstractmethod
+    def generate_signal(self, df: pd.DataFrame, has_position):
+        """
+        All strategies must implement this method.
+        Should return 'ENTRY_SHORT or ENTRY_LONG', 'HOLD'
+        or 'EXIT_LONG' or 'EXIT_SHORT'
+        """
+        pass

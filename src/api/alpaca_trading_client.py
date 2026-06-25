@@ -33,13 +33,6 @@ class AlpacaTradingClient:
         except Exception as e:
             print(e)
 
-    def retrive_specific_pos_from_all_positions(self, symbol = str):
-        positions = self.get_positions()
-        for p in positions:
-            if p["symbol"] == symbol:
-                return p
-        print("no such symbol was found in the positions!")
-        return None
 
     def close_position(self, symbol_or_asset_id: str):
         url = self.base_url + "/v2/positions/" + f"{symbol_or_asset_id}"
@@ -52,10 +45,11 @@ class AlpacaTradingClient:
 
     # we probably need orders api points here... i dont know
 
-    def place_order(self, type:str, symbol:str, time_in_force:str, qty:str = None, notional:str = None):
+    def place_order(self, type:str, side: str, symbol:str, time_in_force:str, qty:str = None, notional:str = None):
         url = self.base_url + "/v2/orders"
         payload = {
             "type": type,
+            "side": side,
             "symbol": symbol,
             "time_in_force": time_in_force,
             "qty": qty,

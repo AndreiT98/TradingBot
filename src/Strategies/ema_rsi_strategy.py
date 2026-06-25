@@ -4,6 +4,7 @@ import pandas as pd
 
 
 class EmaRsiStrategy(BaseStrategy):
+    #class is deprecated, dont think its needed no more
     def __init__(
             self,
             bars_list: list[CryptoData],
