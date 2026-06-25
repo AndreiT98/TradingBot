@@ -2,6 +2,8 @@ __pycache__
 .pytest_cache
 nohup.out
 .ruff_cache
+build
+_build
 
 
 # pixi environments
